@@ -336,4 +336,9 @@ class MachineViewPrinter {
         }
         return lines;
     }
+
+    void showRepeatedCallBlocked(String toolName, int callCount) {
+        print(Ansi.bold(Ansi.red("> ПОВТОР ЗАБЛОКИРОВАН: "))
+                + toolName + " · одинаковых вызовов подряд: " + callCount);
+    }
 }

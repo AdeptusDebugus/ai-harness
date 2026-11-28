@@ -124,6 +124,11 @@ public class Hud {
     }
 
 
+    @EventListener
+    public void onRepeatedCallBlocked(AgentEvent.RepeatedCallBlocked event) {
+        machinePrinter.showRepeatedCallBlocked(event.toolName(), event.callCount());
+    }
+
     //    @EventListener
     public void onAgentSpokeEvent(AgentEvent.AgentSpoke event) {
         String assistantMessage = event.assistantMessage();

@@ -17,4 +17,5 @@ public sealed interface AgentEvent {
     record PermissionResolved(String toolName, boolean granted) implements AgentEvent { }
     record TodosUpdated(List<TodoItem> todos) implements AgentEvent { }
     record ContextChanged(String cause) implements AgentEvent { }
+    record RepeatedCallBlocked(String toolName, int callCount) implements AgentEvent { }
 }
