@@ -170,8 +170,23 @@ class MachineViewPrinter {
         return "%,d".formatted(number).replace(',', ' ');
     }
 
+    void showSubagentStarted(String description) {
+        print(Ansi.red("> РАЗВЕДКА ВЫСЛАНА: ") + description);
+    }
+
+    void showSubagentFinished(int reportChars, Duration elapsed) {
+        print(Ansi.dim("> РАЗВЕДКА ВЕРНУЛАСЬ: %d символов за %d мс"
+                .formatted(reportChars, elapsed.toMillis())));
+    }
+
     void showTurnLimitReached(int maxTurns) {
         print(Ansi.bold(Ansi.red("> ПРЕДЕЛ ИТЕРАЦИЙ (" + maxTurns + ") — МИССИЯ ПРЕРВАНА")));
+    }
+
+
+    void showRepeatedCallBlocked(String toolName, int callCount) {
+        print(Ansi.bold(Ansi.red("> ПОВТОР ЗАБЛОКИРОВАН: "))
+                + toolName + " · одинаковых вызовов подряд: " + callCount);
     }
 
     /**
@@ -335,10 +350,5 @@ class MachineViewPrinter {
             lines.add(rest);
         }
         return lines;
-    }
-
-    void showRepeatedCallBlocked(String toolName, int callCount) {
-        print(Ansi.bold(Ansi.red("> ПОВТОР ЗАБЛОКИРОВАН: "))
-                + toolName + " · одинаковых вызовов подряд: " + callCount);
     }
 }
